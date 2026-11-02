@@ -71,6 +71,23 @@ services:
         condition: service_healthy
       authentik-server:
         condition: service_healthy
+  authelia:
+    image: authelia/authelia:latest
+    container_name: authelia
+    restart: unless-stopped
+    env_file: .env.dockhand
+    volumes:
+      - /home/ismael/authelia:/config
+    environment:
+      TZ: Europe/Madrid
+    networks:
+      - pangolin_net
+    healthcheck:
+      test: ["CMD", "/app/healthcheck.sh"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
 
 volumes:
   redis-authentik:
@@ -78,3 +95,4 @@ volumes:
 networks:
   pangolin_net:
     external: true
+    
