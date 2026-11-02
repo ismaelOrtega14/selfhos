@@ -76,6 +76,7 @@ services:
     container_name: authelia
     restart: unless-stopped
     env_file: .env.dockhand
+    user: "1026"
     volumes:
       - /home/ismael/authelia:/config
     environment:
@@ -95,4 +96,3 @@ volumes:
 networks:
   pangolin_net:
     external: true
-    
