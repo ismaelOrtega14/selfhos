@@ -21,13 +21,14 @@ services:
       POSTGRES_PORT: "5433"
       POSTGRES_DB: mealie
       OIDC_AUTH_ENABLED: "true"
-      OIDC_PROVIDER_NAME: authentik
-      OIDC_CONFIGURATION_URL: https://authentik.ios-tools.dedyn.io/application/o/mealie/.well-known/openid-configuration
+      OIDC_PROVIDER_NAME: authelia
+      OIDC_CONFIGURATION_URL: https://auth.ios-tools.dedyn.io/.well-known/openid-configuration
       OIDC_SIGNUP_ENABLED: "true"
       OIDC_USER_GROUP: mealie-user
       OIDC_ADMIN_GROUP: mealie-admin
       OIDC_AUTO_REDIRECT: "true"
       OIDC_REMEMBER_ME: "true"
+      OIDC_USER_CLAIM: preferred_username
     networks:
       - pangolin_net
     healthcheck:

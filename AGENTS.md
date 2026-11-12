@@ -9,7 +9,7 @@ Gestionado con Dockhand (GitOps) via GitHub.
 stacks/
 ├── network/         dns-server, pangolin, gerbil, traefik
 ├── uptime/          uptime-kuma
-├── security/        authentik (redis, server, worker)
+├── security/        authelia
 ├── media/           transmission, flaresolverr, prowlarr, sonarr, radarr, bazarr, seerr
 ├── tracker/         yamtrack + redis
 ├── bookmarks/       meilisearch, linkwarden
@@ -56,7 +56,7 @@ done
 | Stack | Variables |
 |---|---|
 | network | `PANGOLIN_SERVER_SECRET`, `TRAEFIK_DESEC_TOKEN` |
-| security | `AUTHENTIK_POSTGRESQL__PASSWORD`, `AUTHENTIK_SECRET_KEY` |
+| security | — |
 | media | `TRANSMISSION_PASSWORD` |
 | tracker | `YAMTRACK_SECRET`, `YAMTRACK_DB_PASSWORD`, `YAMTRACK_HARDCOVER_KEY` |
 | bookmarks | `MEILI_MASTER_KEY`, `LINKWARDEN_NEXTAUTH_SECRET`, `LINKWARDEN_DATABASE_URL`, `LINKWARDEN_CLIENT_ID`, `LINKWARDEN_CLIENT_SECRET` |
